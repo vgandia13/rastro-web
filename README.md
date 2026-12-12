@@ -1,32 +1,32 @@
-# React + TypeScript + Vite
+# Rastro web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web de **Rastro**, la app de compraventa de segunda mano: ver anuncios y filtrarlos, hacer ofertas, publicar un anuncio y, como vendedor, cambiarle el precio o borrarlo.
 
-Currently, two official plugins are available:
+Tecnologías: React 19 + TypeScript (Vite), React Router, Redux Toolkit + RTK Query, Context (usuario actual), React Hook Form + Zod y CSS Modules.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo arrancarla
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL
+npm run api            # json-server con db.json en el puerto 3001 (otra terminal)
+npm run dev            # http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`npm run lint` y `npm run build` revisan el código. Si `db.json` se llena de pruebas, cópiale encima `db.initial.json`.
+
+La API no tiene login: el desplegable **"Soy..."** de la cabecera simula quién eres.
+
+## Capturas
+
+### Listado con filtros
+![Filtros](docs/02_filtros.png)
+
+### Ficha como comprador
+![Ficha comprador](docs/03_ficha.png)
+
+### Ficha como vendedor
+![Ficha vendedor](docs/05_ficha_vendedor.png)
+
+### Publicar
+![Publicar](docs/06_publicar_validacion.png)
