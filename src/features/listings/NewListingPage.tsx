@@ -32,15 +32,9 @@ export function NewListingPage() {
   async function onSubmit(data: ListingForm) {
     setApiError(null);
     try {
-      const created = await createListing({
-        ...data,
-        status: "AVAILABLE",
-        views: 0,
-        publishedAt: new Date().toISOString(),
-        seller: user,
-        attributes: {},
-      }).unwrap();
-      navigate(`/listings/${created.id}`); // json-server le ha puesto el id
+      // El estado, la fecha, las visitas y el nombre del vendedor los pone la API
+      const created = await createListing({ ...data, sellerId: user.id }).unwrap();
+      navigate(`/listings/${created.id}`); // el id que le ha dado MongoDB
     } catch (error) {
       setApiError(getErrorMessage(error));
     }
